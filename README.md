@@ -4,6 +4,12 @@ A board of 256 small ultrasonic speakers can push on your fingertips through the
 
 This is a short study, in simulation only. No hardware was built and nothing was measured on skin.
 
+## The idea in one picture
+
+![Start times on the board, the arrows they add up to at each finger, and the resulting push](figures/explainer.gif)
+
+The function being chosen is a list of 256 start times, one per speaker. Each speaker's wave reaches a finger as a small arrow: its length is how loud it arrives, its direction is when. The arrows add end to end, and the push is the square of the total length. Choosing well means lining the arrows up at three places at once, and doing it again every time the hand moves. ([Source of the animation](figures/make_explainer.py).)
+
 ![A moving hand: aiming where it was, against predicting where it will be](figures/moving_hand.gif)
 
 *Top view at fingertip height, slowed ten times. Circles are the fingers. Left aims where they were; right predicts.*
@@ -54,6 +60,10 @@ Needs Python with `numpy`, `torch`, `matplotlib`, `jupyter` and `nbformat`. Note
 ```sh
 cd notebooks && jupyter nbconvert --to notebook --execute --inplace 01_two_fingers.ipynb
 ```
+
+## License
+
+[MIT](LICENSE) for the code and text here. The adapted golden-section routine and the recorded reaches keep their own CC BY 4.0 terms, credited below.
 
 ## Credits
 
